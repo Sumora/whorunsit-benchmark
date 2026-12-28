@@ -2,6 +2,10 @@
 
 **[See it as a page](https://trysumora.com/benchmark)** · 28 December 2026. Given **only a company's website address**, name the person who runs it today.
 
+[![79 tiles, one per company: Sumora right on 52](board.png)](https://trysumora.com/benchmark)
+
+Each tile is one company, easiest first. On [the page](https://trysumora.com/benchmark) you can turn the board to the other tools.
+
 ![Right names out of 79 companies](chart.svg)
 
 | 79 companies | right | wrong | not settled | named nobody | of its names, right |
