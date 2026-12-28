@@ -1,16 +1,17 @@
-# Who runs this company? A blind test of four tools
+# Who runs this company? A blind test
 
-**[See it as a page](https://trysumora.com/benchmark)** · 28 December 2026. Given **only a company's website address**, name the person who runs it today.
+**[See it as a page](https://trysumora.com/people-api)** · 28 and 29 December 2026. Given **only a company's website address**, name the person who runs it today.
 
-[![79 tiles, one per company: Sumora right on 52](board.png)](https://trysumora.com/benchmark)
+[![79 tiles, one per company: the test build right on 52](board.png)](https://trysumora.com/people-api)
 
-Each tile is one company, easiest first. On [the page](https://trysumora.com/benchmark) you can turn the board to the other tools.
+Each tile is one company, easiest first; the picture shows our test build of 28 December. On [the page](https://trysumora.com/people-api) you can turn the board to the other tools.
 
 ![Right names out of 79 companies](chart.svg)
 
 | 79 companies | right | wrong | not settled | named nobody | of its names, right |
 |---|---|---|---|---|---|
-| **Sumora**, new finder (test build, not live in the product yet) | **52 (66%)** | 12 | 7 | 8 | 73% |
+| **Sumora Free API**, online and [open source](https://github.com/Sumora/people-api) (three hours later) | **49 (62%)** | 12 | 3 | 15 | 77% |
+| Sumora, test build of the product, not live (28 December) | 52 (66%) | 12 | 7 | 8 | 73% |
 | **Treg**, people search | 24 (30%) | 12 | 5 | 38 | 59% |
 | **Monid**, people search | 17 (22%) | 14 | 2 | 46 | 52% |
 | **whorunsit** 0.1.0, our free [open-source tool](https://github.com/Sumora/whorunsit) | 15 (19%) | 1 | 0 | 63 | 94% |
@@ -21,6 +22,19 @@ Each tile is one company, easiest first. On [the page](https://trysumora.com/ben
 python3 draw.py     # draws the same 79 companies again from the pool of 10,779
 python3 score.py    # counts everything again from the readers' votes
 ```
+
+## The version you can use: Sumora Free API
+On 28 December we tested a build that nobody outside could try. That is not good enough for a public test, so a few hours later (29 December in India) we asked the version that went online that night, once, about the same 79 companies. In the files it is called **Online**. It searched the web with Linkup. Since then the search behind our server has changed and some rules got stricter, so the answers of today can differ.
+
+- **Right on 49, Treg on 24, Monid on 17.** It alone was right on 29 companies against Treg (Treg alone: 4) and on 35 against Monid (Monid alone: 3).
+- With every unsettled name of theirs counted as right and none of ours: 29 to 9 against Treg (p = 0.002), 35 to 5 against Monid.
+- If every single name Treg gave had been right, Treg would have 41. Then our lead would not be certain any more (p = 0.26).
+- **Its "sure" was right 32 times out of 36,** its "likely" 17 out of 28.
+- **It is slower than Treg:** half of the answers came within 10.9 seconds, nine of ten within 32.
+- **What we could not make equal:** it ran about three hours after the others. Its code had been fixed before, on other companies, but we knew the results of 28 December by then. Its new names went to new readers by the same rule, mixed with planted wrong ones and known right ones (rounds 3 and 4 in `votes.csv`). An earlier version of it was run in round 3; it searched too much and was dropped because of its cost, before round 4.
+- You can repeat it: the code is in [people-api](https://github.com/Sumora/people-api), and `finder/compare.py` runs it over `companies.csv`.
+
+The rest of this page is about the first test, of 28 December.
 
 ## What we found
 1. **Sumora named the right person about twice as often as the next tool.** It alone was right on 29 companies against Treg (Treg alone: 1) and on 36 against Monid (Monid alone: 1).
@@ -41,7 +55,7 @@ python3 score.py    # counts everything again from the readers' votes
 - **Treg and Monid also resell web search and much more.** Somebody could build a finder like ours out of them. We tested the people search they offer for this question. Our set-up of them may not be the best possible; it is in `rivals/`.
 - One of Treg's sources, LeadMagic, was left out because its terms do not allow benchmarks. By Treg's own numbers it finds somebody in 4 of 100 such calls.
 - No e-mail addresses and no telephone numbers were tested, and no big contact databases.
-- **We do not rank prices.** We were charged 0.25 cents a company at Treg and 0.43 at Monid. Ours is not a price but our own cost: 0.21 cents as long as our searches are free, 1.32 cents when they are not.
+- **We do not rank prices.** The Free API takes half a cent for each person it names and nothing for nobody (price of 29 December); in the test it cost us 1.33 cents a company. Of the test of 28 December: we were charged 0.25 cents a company at Treg and 0.43 at Monid. Ours is not a price but our own cost: 0.21 cents as long as our searches are free, 1.32 cents when they are not.
 
 ## How it was done
 1. **First the rule, then the companies.** The tools, settings, judging and counting were frozen at 15:53 UTC, and the list of their hashes got a public time stamp (OpenTimestamps).
@@ -57,7 +71,7 @@ Everything is in [DEVIATIONS.md](DEVIATIONS.md). The two that matter:
 
 ## What we keep back, and why
 - **Names of people, and the answers of the other services.** We publish only right, wrong, not settled or nobody. The readers' votes show the websites they relied on, not the pages.
-- **The code of our own finder, and who supplies its web search.** That supplier's terms do not allow publishing tests of its service, so we say only how the finder as a whole did. One file name in the frozen list would give it away, so the list and its time stamp are not in this folder.
+- **Who supplies our web search.** This is a test of whole finders, not of their suppliers. The supplier of the test build does not allow publishing tests of its service, so we do not name it. One file name in the frozen list would give it away, so the list and its time stamp are not in this folder.
 
 ## The files
 | | |

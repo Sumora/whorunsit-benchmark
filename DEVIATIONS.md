@@ -16,3 +16,9 @@ The log of 28 December 2026, times in UTC, our own mistakes included; a few entr
 - 17:43 UTC: all 79 Monid companies answered, none left with a failed question unless stated in raw/monid.jsonl. Round 2 of judging starts (questions2.py): only names Monid alone gave, with 6 planted wrong and 5 known right ones.
 - 17:55 UTC: round 2 scored. Both readers pass (0 of 6 planted names yes, 5 of 5 known right ones yes) and agree on all 20 names, so no third reader. Of the 9 names only Monid gave, 1 is right and 8 are wrong. score_final.py = score1.py with the second round added.
 - 17:55 UTC: companies.csv drawn again from the same pool with the same seed: the same file, byte for byte.
+
+## 28 and 29 December: the version behind the Free API (rounds 3 and 4)
+- 28 December, 19:05 UTC, round 3: the version that was to answer the public API, frozen, was run once on the 79 companies. It had been compared with older sets of ours only. 27 names went to two new blind readers, with 5 planted wrong and 4 known right ones among them. One name was split and went to a third reader. One planted name was split as well; no third reader was asked, so it counts as undecided. No planted name was called right by both.
+- It searched 3.2 times a company, too much to offer it cheaply. Its order was changed and measured on an older set of 96 companies only.
+- 28 December, 19:20 UTC, round 4: the changed version, frozen, was run once on the 79. This is "Online" in the files. 5 new names went to two more readers, with 3 planted and 2 known right ones; both readers agreed on all ten. Names that had been judged before keep their verdict.
+- So the online version ran about three hours after the others, and we had seen the results of the first test before.
