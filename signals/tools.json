@@ -1,0 +1,80 @@
+{
+ "asked_on": "2026-12-29",
+ "window": "2026-11-29 to 2026-12-29",
+ "tools": {
+  "sumora": {
+   "name": "Sumora Free API (open source)",
+   "version": "commit 5068807429903499a5309aec808103a26a640c82",
+   "kind": "open source",
+   "licence": "MIT",
+   "url": "https://github.com/Sumora/people-api",
+   "setup": "signal_finder with --days 30, Linkup as its search, its default model",
+   "usd_kind": "own cost"
+  },
+  "context.dev": {
+   "name": "Context.dev news search",
+   "version": "POST /news/search through Monid",
+   "kind": "service",
+   "licence": "its terms allow tests and their publication",
+   "url": "https://docs.context.dev/api-reference/news/search",
+   "setup": "by website, the 30 days, 20 newest articles; a small model picks the events",
+   "usd_kind": "price, plus the small model"
+  },
+  "gdelt": {
+   "name": "GDELT Article List",
+   "version": "GAL files, v3",
+   "kind": "open data",
+   "licence": "free for any use, with citation",
+   "url": "https://www.gdeltproject.org/",
+   "setup": "all articles of the 30 days with the company's name; a small model picks the events",
+   "usd_kind": "own cost"
+  },
+  "gpt-researcher": {
+   "name": "GPT Researcher",
+   "version": "0.18.1 (4ba90d3)",
+   "kind": "open source",
+   "licence": "Apache-2.0",
+   "url": "https://github.com/assafelovic/gpt-researcher",
+   "setup": "its defaults, Linkup as its search (up to 4 searches), our question as the prompt of its report",
+   "usd_kind": "own cost"
+  },
+  "smolagents": {
+   "name": "smolagents agent",
+   "version": "1.26.2",
+   "kind": "open source",
+   "licence": "Apache-2.0",
+   "url": "https://github.com/huggingface/smolagents",
+   "setup": "ToolCallingAgent, 12 steps, Linkup as its search (at most 2 searches) and its own page reader",
+   "usd_kind": "own cost"
+  },
+  "plain": {
+   "name": "One search and a small model",
+   "version": "tools/plain.py",
+   "kind": "open source",
+   "licence": "MIT",
+   "url": "tools/plain.py",
+   "setup": "one Linkup search, a small model picks the events from the results",
+   "usd_kind": "own cost"
+  }
+ },
+ "we_lose": [
+  "One plain web search with a small model behind it found 23 of the 63 true events, we found 8. That difference is more than chance by our own test (p = 0.03).",
+  "smolagents found 17 and GPT Researcher 16, also more than our 8. With 36 companies that could still be chance (p = 0.28 and 0.23).",
+  "We named at least one right event at 6 of the 17 companies that had one; the plain search at 10, smolagents and GPT Researcher at 8 each.",
+  "We said nothing about 29 of 36 companies. 10 of them had news that somebody else found.",
+  "The search by hand found 41 of the 63; 34 of those we did not have.",
+  "We are slower than the plain search (9.1 against 5.1 seconds) and cost about the same (0.56 against 0.63 cents). Context.dev (0.07 cents) and GDELT (0.04 cents) cost less."
+ ],
+ "limits": [
+  "36 companies are few, and only 17 had any event. The readers judged 8 of our 9 different events right (89%), but the range goes from 57 to 98%. Against the plain search (56%, range 41 to 70%) that is a sign, not a proof.",
+  "Three companies carry most of the events: NBCUniversal, Deutsche Bahn and Mare Group. Without any one of them the lead of the plain search over us stays (17 to 8, 19 to 6, 19 to 6) but p rises to about 0.06. This check was made after the count, not planned.",
+  "We compared our tool with five others and did not correct the p values for that.",
+  "The readers and the search by hand are language models of one make. They ran out of web searches, so old news was harder to notice than planned (see DEVIATIONS.md).",
+  "All true events means: all that anybody here found. There were more.",
+  "The search by hand had far more time than any tool; it is a yardstick, not a rival.",
+  "The numbers of Context.dev and GDELT are those of their articles plus a small model that picks the events, not of the service alone. Context.dev had articles for 8 of 36 companies.",
+  "GDELT has no honest time for one company: its files were read once for all, in under 3 minutes. The seconds shown for it are only the picking.",
+  "Our own finder used Linkup as its search here. The server behind freeapi.trysumora.com may use another one, and then its results can differ.",
+  "All tools with a model used gemini-3.5-flash-lite, the one our tool was built with. Other models may serve the others better."
+ ]
+}

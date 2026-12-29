@@ -1,0 +1,627 @@
+{
+ "question": "signals",
+ "asked_on": "2026-12-29",
+ "window": "2026-11-29 to 2026-12-29",
+ "companies": 36,
+ "unit": "one event that a tool reports for a company: right only if it is this company, it happened, it is an event by the rule, it became public inside the window, and its day is right (3 days either way); the same event told twice by a tool counts once; claims about open jobs are counted apart. nothing = companies for which the tool named no event. by_company: r = at least one right event, w = none right and one wrong, u = only unsettled ones, n = nothing",
+ "pool": {
+  "events": 63,
+  "companies_with_an_event": 17,
+  "found_by_one_tool_only": {
+   "hand": 20,
+   "gpt-researcher": 3,
+   "gdelt": 3,
+   "context.dev": 1,
+   "smolagents": 3,
+   "plain": 1
+  },
+  "found_by_hand_only_or_too": 41
+ },
+ "tools": [
+  {
+   "id": "sumora",
+   "name": "Sumora Free API (open source)",
+   "version": "commit 5068807429903499a5309aec808103a26a640c82",
+   "kind": "open source",
+   "licence": "MIT",
+   "url": "https://github.com/Sumora/people-api",
+   "setup": "signal_finder with --days 30, Linkup as its search, its default model",
+   "usd_kind": "own cost",
+   "right": 8,
+   "wrong": 1,
+   "unsettled": 0,
+   "nothing": 29,
+   "repeats": 1,
+   "companies_right": 6,
+   "companies_with_an_event": 17,
+   "coverage": 12.7,
+   "coverage_range": [
+    5.5,
+    20.8
+   ],
+   "coverage_mean_company": 17.9,
+   "of_those_found_by_hand": [
+    7,
+    41
+   ],
+   "precision": 88.9,
+   "precision_range": [
+    56.5,
+    98.0
+   ],
+   "wrong_because": {
+    "in_window": 1
+   },
+   "its_page_proves_it": [
+    8,
+    8
+   ],
+   "false_alarm": 0,
+   "by_company": "nnnnnnrnnnnrwnrnnnrnnnnnnnnnnnnrnrnn",
+   "by_its_own_word": {
+    "sure -> right": 8,
+    "sure -> wrong": 1
+   },
+   "median_s": 9.07,
+   "p90_s": 14.95,
+   "usd_per_company": 0.00562,
+   "asked_about": 36,
+   "failed": 0
+  },
+  {
+   "id": "context.dev",
+   "name": "Context.dev news search",
+   "version": "POST /news/search through Monid",
+   "kind": "service",
+   "licence": "its terms allow tests and their publication",
+   "url": "https://docs.context.dev/api-reference/news/search",
+   "setup": "by website, the 30 days, 20 newest articles; a small model picks the events",
+   "usd_kind": "price, plus the small model",
+   "right": 3,
+   "wrong": 0,
+   "unsettled": 0,
+   "nothing": 33,
+   "repeats": 0,
+   "companies_right": 3,
+   "companies_with_an_event": 17,
+   "coverage": 4.8,
+   "coverage_range": [
+    0.0,
+    9.1
+   ],
+   "coverage_mean_company": 3.8,
+   "of_those_found_by_hand": [
+    2,
+    41
+   ],
+   "precision": 100.0,
+   "precision_range": [
+    43.8,
+    100.0
+   ],
+   "wrong_because": {},
+   "its_page_proves_it": [
+    3,
+    3
+   ],
+   "false_alarm": 0,
+   "by_company": "nnnnnnrnnnnnnnnnnnrnnnnnnnnnnnnnnrnn",
+   "median_s": 6.31,
+   "p90_s": 9.79,
+   "usd_per_company": 0.00072,
+   "asked_about": 36,
+   "failed": 0
+  },
+  {
+   "id": "gdelt",
+   "name": "GDELT Article List",
+   "version": "GAL files, v3",
+   "kind": "open data",
+   "licence": "free for any use, with citation",
+   "url": "https://www.gdeltproject.org/",
+   "setup": "all articles of the 30 days with the company's name; a small model picks the events",
+   "usd_kind": "own cost",
+   "right": 7,
+   "wrong": 3,
+   "unsettled": 0,
+   "nothing": 32,
+   "repeats": 0,
+   "companies_right": 2,
+   "companies_with_an_event": 17,
+   "coverage": 11.1,
+   "coverage_range": [
+    0.0,
+    24.2
+   ],
+   "coverage_mean_company": 7.8,
+   "of_those_found_by_hand": [
+    3,
+    41
+   ],
+   "precision": 70.0,
+   "precision_range": [
+    39.7,
+    89.2
+   ],
+   "wrong_because": {
+    "in_window": 2,
+    "event": 1
+   },
+   "its_page_proves_it": [
+    4,
+    7
+   ],
+   "false_alarm": 0,
+   "by_company": "nnnnnnnnnnnnnwnnnnwnnnnnnnnnnnnnnrrn",
+   "median_s": 0.0,
+   "p90_s": 1.78,
+   "usd_per_company": 0.00039,
+   "asked_about": 36,
+   "failed": 0
+  },
+  {
+   "id": "gpt-researcher",
+   "name": "GPT Researcher",
+   "version": "0.18.1 (4ba90d3)",
+   "kind": "open source",
+   "licence": "Apache-2.0",
+   "url": "https://github.com/assafelovic/gpt-researcher",
+   "setup": "its defaults, Linkup as its search (up to 4 searches), our question as the prompt of its report",
+   "usd_kind": "own cost",
+   "right": 16,
+   "wrong": 22,
+   "unsettled": 0,
+   "nothing": 21,
+   "repeats": 0,
+   "companies_right": 8,
+   "companies_with_an_event": 17,
+   "coverage": 25.4,
+   "coverage_range": [
+    13.9,
+    40.0
+   ],
+   "coverage_mean_company": 22.5,
+   "of_those_found_by_hand": [
+    7,
+    41
+   ],
+   "precision": 42.1,
+   "precision_range": [
+    27.9,
+    57.8
+   ],
+   "wrong_because": {
+    "company": 17,
+    "date_ok": 1,
+    "event": 3,
+    "in_window": 1
+   },
+   "its_page_proves_it": [
+    11,
+    16
+   ],
+   "false_alarm": 4,
+   "by_company": "nnnwnrrnnnnrrnnrnnrnrwnwnnnnwnnnwrww",
+   "median_s": 13.87,
+   "p90_s": 16.97,
+   "usd_per_company": 0.02061,
+   "asked_about": 36,
+   "failed": 0
+  },
+  {
+   "id": "smolagents",
+   "name": "smolagents agent",
+   "version": "1.26.2",
+   "kind": "open source",
+   "licence": "Apache-2.0",
+   "url": "https://github.com/huggingface/smolagents",
+   "setup": "ToolCallingAgent, 12 steps, Linkup as its search (at most 2 searches) and its own page reader",
+   "usd_kind": "own cost",
+   "right": 17,
+   "wrong": 13,
+   "unsettled": 0,
+   "nothing": 26,
+   "repeats": 1,
+   "companies_right": 8,
+   "companies_with_an_event": 17,
+   "coverage": 27.0,
+   "coverage_range": [
+    12.2,
+    45.5
+   ],
+   "coverage_mean_company": 27.1,
+   "of_those_found_by_hand": [
+    7,
+    41
+   ],
+   "precision": 56.7,
+   "precision_range": [
+    39.2,
+    72.6
+   ],
+   "wrong_because": {
+    "event": 6,
+    "in_window": 4,
+    "date_ok": 3
+   },
+   "its_page_proves_it": [
+    11,
+    17
+   ],
+   "false_alarm": 2,
+   "by_company": "nnnnnrrnnnnrnnnrnnrnnnnwnnnnnnnnwrrr",
+   "median_s": 11.17,
+   "p90_s": 14.12,
+   "usd_per_company": 0.0131,
+   "asked_about": 36,
+   "failed": 0
+  },
+  {
+   "id": "plain",
+   "name": "One search and a small model",
+   "version": "tools/plain.py",
+   "kind": "open source",
+   "licence": "MIT",
+   "url": "tools/plain.py",
+   "setup": "one Linkup search, a small model picks the events from the results",
+   "usd_kind": "own cost",
+   "right": 23,
+   "wrong": 18,
+   "unsettled": 0,
+   "nothing": 20,
+   "repeats": 0,
+   "companies_right": 10,
+   "companies_with_an_event": 17,
+   "coverage": 36.5,
+   "coverage_range": [
+    22.6,
+    53.5
+   ],
+   "coverage_mean_company": 34.9,
+   "of_those_found_by_hand": [
+    12,
+    41
+   ],
+   "precision": 56.1,
+   "precision_range": [
+    41.0,
+    70.1
+   ],
+   "wrong_because": {
+    "in_window": 5,
+    "company": 7,
+    "happened": 1,
+    "event": 4,
+    "date_ok": 1
+   },
+   "its_page_proves_it": [
+    16,
+    23
+   ],
+   "false_alarm": 4,
+   "by_company": "nnnnnrrwnnnrrwnrnnrnnrwwnwnnnnnnwrrr",
+   "median_s": 5.1,
+   "p90_s": 7.66,
+   "usd_per_company": 0.0063,
+   "asked_about": 36,
+   "failed": 0
+  }
+ ],
+ "search_by_hand": {
+  "right": 41,
+  "wrong": 0,
+  "unsettled": 0,
+  "nothing": 22,
+  "companies_right": 14,
+  "coverage": 65.1,
+  "coverage_mean_company": 67.6,
+  "precision": 100.0,
+  "by_company": "nrnnnnrnrnnrrrrnnnrnrrrnnnnnnnnrnrrn"
+ },
+ "pairs": [
+  {
+   "a": "sumora",
+   "b": "context.dev",
+   "only_a": 3,
+   "only_b": 0,
+   "p": 0.25,
+   "hardest_only_a": 3,
+   "hardest_only_b": 0,
+   "hardest_p": 0.25,
+   "events_a": 8,
+   "events_b": 3,
+   "events_p": 0.06495,
+   "events_hardest_p": 0.06495
+  },
+  {
+   "a": "sumora",
+   "b": "gdelt",
+   "only_a": 5,
+   "only_b": 1,
+   "p": 0.21875,
+   "hardest_only_a": 5,
+   "hardest_only_b": 1,
+   "hardest_p": 0.21875,
+   "events_a": 8,
+   "events_b": 7,
+   "events_p": 1.0,
+   "events_hardest_p": 1.0
+  },
+  {
+   "a": "sumora",
+   "b": "gpt-researcher",
+   "only_a": 2,
+   "only_b": 4,
+   "p": 0.6875,
+   "hardest_only_a": 2,
+   "hardest_only_b": 4,
+   "hardest_p": 0.6875,
+   "events_a": 8,
+   "events_b": 16,
+   "events_p": 0.22889,
+   "events_hardest_p": 0.22889
+  },
+  {
+   "a": "sumora",
+   "b": "smolagents",
+   "only_a": 2,
+   "only_b": 4,
+   "p": 0.6875,
+   "hardest_only_a": 2,
+   "hardest_only_b": 4,
+   "hardest_p": 0.6875,
+   "events_a": 8,
+   "events_b": 17,
+   "events_p": 0.28274,
+   "events_hardest_p": 0.28274
+  },
+  {
+   "a": "sumora",
+   "b": "plain",
+   "only_a": 2,
+   "only_b": 6,
+   "p": 0.28906,
+   "hardest_only_a": 2,
+   "hardest_only_b": 6,
+   "hardest_p": 0.28906,
+   "events_a": 8,
+   "events_b": 23,
+   "events_p": 0.0313,
+   "events_hardest_p": 0.0313
+  },
+  {
+   "a": "context.dev",
+   "b": "gdelt",
+   "only_a": 2,
+   "only_b": 1,
+   "p": 1,
+   "hardest_only_a": 2,
+   "hardest_only_b": 1,
+   "hardest_p": 1,
+   "events_a": 3,
+   "events_b": 7,
+   "events_p": 0.62042,
+   "events_hardest_p": 0.62042
+  },
+  {
+   "a": "context.dev",
+   "b": "gpt-researcher",
+   "only_a": 0,
+   "only_b": 5,
+   "p": 0.0625,
+   "hardest_only_a": 0,
+   "hardest_only_b": 5,
+   "hardest_p": 0.0625,
+   "events_a": 3,
+   "events_b": 16,
+   "events_p": 0.0155,
+   "events_hardest_p": 0.0155
+  },
+  {
+   "a": "context.dev",
+   "b": "smolagents",
+   "only_a": 0,
+   "only_b": 5,
+   "p": 0.0625,
+   "hardest_only_a": 0,
+   "hardest_only_b": 5,
+   "hardest_p": 0.0625,
+   "events_a": 3,
+   "events_b": 17,
+   "events_p": 0.03155,
+   "events_hardest_p": 0.03155
+  },
+  {
+   "a": "context.dev",
+   "b": "plain",
+   "only_a": 0,
+   "only_b": 7,
+   "p": 0.01562,
+   "hardest_only_a": 0,
+   "hardest_only_b": 7,
+   "hardest_p": 0.01562,
+   "events_a": 3,
+   "events_b": 23,
+   "events_p": 0.0042,
+   "events_hardest_p": 0.0042
+  },
+  {
+   "a": "gdelt",
+   "b": "gpt-researcher",
+   "only_a": 1,
+   "only_b": 7,
+   "p": 0.07031,
+   "hardest_only_a": 1,
+   "hardest_only_b": 7,
+   "hardest_p": 0.07031,
+   "events_a": 7,
+   "events_b": 16,
+   "events_p": 0.25489,
+   "events_hardest_p": 0.25489
+  },
+  {
+   "a": "gdelt",
+   "b": "smolagents",
+   "only_a": 0,
+   "only_b": 6,
+   "p": 0.03125,
+   "hardest_only_a": 0,
+   "hardest_only_b": 6,
+   "hardest_p": 0.03125,
+   "events_a": 7,
+   "events_b": 17,
+   "events_p": 0.17589,
+   "events_hardest_p": 0.17589
+  },
+  {
+   "a": "gdelt",
+   "b": "plain",
+   "only_a": 0,
+   "only_b": 8,
+   "p": 0.00781,
+   "hardest_only_a": 0,
+   "hardest_only_b": 8,
+   "hardest_p": 0.00781,
+   "events_a": 7,
+   "events_b": 23,
+   "events_p": 0.0572,
+   "events_hardest_p": 0.0572
+  },
+  {
+   "a": "gpt-researcher",
+   "b": "smolagents",
+   "only_a": 2,
+   "only_b": 2,
+   "p": 1,
+   "hardest_only_a": 2,
+   "hardest_only_b": 2,
+   "hardest_p": 1,
+   "events_a": 16,
+   "events_b": 17,
+   "events_p": 1.0,
+   "events_hardest_p": 1.0
+  },
+  {
+   "a": "gpt-researcher",
+   "b": "plain",
+   "only_a": 1,
+   "only_b": 3,
+   "p": 0.625,
+   "hardest_only_a": 1,
+   "hardest_only_b": 3,
+   "hardest_p": 0.625,
+   "events_a": 16,
+   "events_b": 23,
+   "events_p": 0.06475,
+   "events_hardest_p": 0.06475
+  },
+  {
+   "a": "smolagents",
+   "b": "plain",
+   "only_a": 0,
+   "only_b": 2,
+   "p": 0.5,
+   "hardest_only_a": 0,
+   "hardest_only_b": 2,
+   "hardest_p": 0.5,
+   "events_a": 17,
+   "events_b": 23,
+   "events_p": 0.12374,
+   "events_hardest_p": 0.12374
+  }
+ ],
+ "with_open_jobs": {
+  "pool": {
+   "events": 63,
+   "companies_with_an_event": 17,
+   "found_by_one_tool_only": {
+    "hand": 20,
+    "gpt-researcher": 3,
+    "gdelt": 3,
+    "context.dev": 1,
+    "smolagents": 3,
+    "plain": 1
+   },
+   "found_by_hand_only_or_too": 41
+  },
+  "tools": {
+   "sumora": {
+    "right": 8,
+    "wrong": 1,
+    "unsettled": 0,
+    "nothing": 29,
+    "coverage": 12.7,
+    "precision": 88.9
+   },
+   "context.dev": {
+    "right": 3,
+    "wrong": 0,
+    "unsettled": 0,
+    "nothing": 33,
+    "coverage": 4.8,
+    "precision": 100.0
+   },
+   "gdelt": {
+    "right": 7,
+    "wrong": 3,
+    "unsettled": 0,
+    "nothing": 32,
+    "coverage": 11.1,
+    "precision": 70.0
+   },
+   "gpt-researcher": {
+    "right": 16,
+    "wrong": 22,
+    "unsettled": 0,
+    "nothing": 21,
+    "coverage": 25.4,
+    "precision": 42.1
+   },
+   "smolagents": {
+    "right": 17,
+    "wrong": 13,
+    "unsettled": 0,
+    "nothing": 26,
+    "coverage": 27.0,
+    "precision": 56.7
+   },
+   "plain": {
+    "right": 23,
+    "wrong": 18,
+    "unsettled": 0,
+    "nothing": 20,
+    "coverage": 36.5,
+    "precision": 56.1
+   }
+  }
+ },
+ "readers": {
+  "planted_wrong": 20,
+  "caught": 20,
+  "planted_called_right": 0,
+  "known_right": 10,
+  "confirmed": 10,
+  "agree": 200,
+  "of": 204
+ },
+ "we_lose": [
+  "One plain web search with a small model behind it found 23 of the 63 true events, we found 8. That difference is more than chance by our own test (p = 0.03).",
+  "smolagents found 17 and GPT Researcher 16, also more than our 8. With 36 companies that could still be chance (p = 0.28 and 0.23).",
+  "We named at least one right event at 6 of the 17 companies that had one; the plain search at 10, smolagents and GPT Researcher at 8 each.",
+  "We said nothing about 29 of 36 companies. 10 of them had news that somebody else found.",
+  "The search by hand found 41 of the 63; 34 of those we did not have.",
+  "We are slower than the plain search (9.1 against 5.1 seconds) and cost about the same (0.56 against 0.63 cents). Context.dev (0.07 cents) and GDELT (0.04 cents) cost less."
+ ],
+ "limits": [
+  "36 companies are few, and only 17 had any event. The readers judged 8 of our 9 different events right (89%), but the range goes from 57 to 98%. Against the plain search (56%, range 41 to 70%) that is a sign, not a proof.",
+  "Three companies carry most of the events: NBCUniversal, Deutsche Bahn and Mare Group. Without any one of them the lead of the plain search over us stays (17 to 8, 19 to 6, 19 to 6) but p rises to about 0.06. This check was made after the count, not planned.",
+  "We compared our tool with five others and did not correct the p values for that.",
+  "The readers and the search by hand are language models of one make. They ran out of web searches, so old news was harder to notice than planned (see DEVIATIONS.md).",
+  "All true events means: all that anybody here found. There were more.",
+  "The search by hand had far more time than any tool; it is a yardstick, not a rival.",
+  "The numbers of Context.dev and GDELT are those of their articles plus a small model that picks the events, not of the service alone. Context.dev had articles for 8 of 36 companies.",
+  "GDELT has no honest time for one company: its files were read once for all, in under 3 minutes. The seconds shown for it are only the picking.",
+  "Our own finder used Linkup as its search here. The server behind freeapi.trysumora.com may use another one, and then its results can differ.",
+  "All tools with a model used gemini-3.5-flash-lite, the one our tool was built with. Other models may serve the others better."
+ ]
+}

@@ -6,7 +6,7 @@
 |---|---|---|
 | Who runs this company? | 28 December, 79 companies; 29 December, 30 new companies | [`people/`](people) |
 | What does it do, where, since when, how big? | 28 December, 60 companies, 420 facts | [`company/`](company) |
-| What happened there lately? | being tested now, [the rule was fixed before the draw](FROZEN-2026-12-29.md) | follows |
+| What happened there lately? | 29 December, 36 companies, [the rule was public before the draw](FROZEN-2026-12-29.md) | [`signals/`](signals) |
 
 **We made these tests and one of the tools in them is ours.** So don't take our word for it. The rule, the draw, the adapters and every vote are here. One command counts everything again, and you can run your own test, with your own tool, by the same steps.
 
@@ -73,11 +73,39 @@ Overture and People Data Labs do not hold all seven kinds of facts. Our finder h
 
 [The rule](company/RULE.md) · [everything that went another way](company/DEVIATIONS.md) · [the votes](company/votes.csv) · `cd company && python3 count.py` counts everything again
 
+## What happened at this company lately? 29 December
+36 companies, the 31 days up to 29 December. An event counts as right only if it is this company, it really happened, it became public in these days, and its day is right. Everybody together found 63 true events, at 17 of the 36 companies.
+
+| | right events | wrong | found, of all 63 | right, of what it says | companies with a right event | half of the answers within | cost for one company |
+|---|---|---|---|---|---|---|---|
+| **[One web search and a small model](signals/tools/plain.py)**, a few lines of code | **23** | 18 | 37% (23 to 54) | 56% (41 to 70) | 10 | 5.1 s | 0.63 cents |
+| **[smolagents](https://github.com/huggingface/smolagents)**, open source | 17 | 13 | 27% (12 to 46) | 57% (39 to 73) | 8 | 11.2 s | 1.31 cents |
+| **[GPT Researcher](https://github.com/assafelovic/gpt-researcher)**, open source | 16 | 22 | 25% (14 to 40) | 42% (28 to 58) | 8 | 13.9 s | 2.06 cents |
+| **[Sumora Free API](https://github.com/Sumora/people-api)**, the signal finder, ours, open source | **8** | 1 | 13% (6 to 21) | 89% (57 to 98) | 6 | 9.1 s | 0.56 cents |
+| **[GDELT](https://www.gdeltproject.org/)**, open data, plus a small model | 7 | 3 | 11% (0 to 24) | 70% (40 to 89) | 2 | | 0.04 cents |
+| **[Context.dev](https://docs.context.dev/api-reference/news/search)**, a service, plus a small model | 3 | 0 | 5% (0 to 9) | 100% (44 to 100) | 3 | 6.3 s | 0.07 cents |
+| A search by hand with far more time, as a yardstick | 41 | 0 | 65% | | 14 | | |
+
+### Where we lose
+- **We miss most of the news.** One plain web search with a small model behind it found 23 of the 63 events, we found 8 (p = 0.03).
+- We said nothing about 29 of the 36 companies, and 10 of those had news.
+- smolagents and GPT Researcher found more too. With 36 companies that could still be chance.
+
+What we do say was right 8 times out of 9. That looks better than the 56% of the plain search, but nine events are too few to prove it.
+
+### What this cannot tell you
+- Three companies carry most of the events. Without any one of them the lead of the plain search stays, but p rises to about 0.06.
+- The readers were AI models and ran out of web searches, so old news was harder to notice than planned, for every tool alike. They caught all 20 planted errors.
+- The numbers of GDELT and Context.dev are those of their articles plus a small model that picks the events.
+
+[The rule](signals/RULE.md) · [everything that went another way](signals/DEVIATIONS.md) · [the votes](signals/votes.csv) · `cd signals && python3 score.py` counts everything again. One line of its list of frozen files is private: the companies we had used before. Only its hash is public.
+
 ## Count it again
 Python 3.10 or newer, nothing to install:
 ```
 python3 bench.py score --question people        # counts the votes again
 (cd company && python3 count.py)                # the same for the company facts
+(cd signals && python3 score.py)                # and for the events
 (cd people && python3 draw.py)                  # draws the companies again
 shasum -a 256 -c people/FROZEN.sha256           # from the main folder: are these the files that were frozen?
 (cd company && shasum -a 256 -c FROZEN.sha256)
@@ -109,4 +137,4 @@ Open an issue with the website and a public source. If you are right, we correct
 ## What is not in here
 Names of people, and the answers of other services: only right, wrong, not settled or nobody. Some tools are missing because their terms forbid such a test, or because they would need an account that we do not have.
 
-Company data: People Data Labs, CC BY 4.0; the EU's Tenders Electronic Daily; OpenStreetMap, ODbL, © OpenStreetMap contributors; Wikidata, CC0. Code: MIT.
+Company data: People Data Labs, CC BY 4.0; the EU's Tenders Electronic Daily; OpenStreetMap, ODbL, © OpenStreetMap contributors; Wikidata, CC0; the EU's CORDIS, CC BY 4.0. Code: MIT.

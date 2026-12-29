@@ -9,6 +9,7 @@ sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
 import adapter, bench, door                                          # noqa: E402
 
 COMPANIES = "website,company,country,size\n" + "".join(f"w{n}.com,Firm {n},FR,11-50\n" for n in range(6))
+SIGNALS_SEED = "3f5ff60568fe76a383108168cdb0827b859e01602793445555fd5882ba78faad"      # https://api.drand.sh/public/6769171
 FAKE = '''import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..")); from adapter import serve
 def ask(question, website):
@@ -145,6 +146,11 @@ class Published(unittest.TestCase):
         for folder in (path.parent for path in ROOT.glob("*/**/score.py")):
             before = (folder / "result.json").read_bytes() if (folder / "result.json").exists() else None
             for program in ("draw.py", "score.py"):
+                if folder.name == "signals" and program == "draw.py":                   # its seed is the public number of drand round 6769171
+                    before_draw = (folder / "companies.csv").read_bytes()
+                    said = subprocess.run([sys.executable, program, SIGNALS_SEED, "36"], cwd=folder, capture_output=True, text=True)
+                    self.assertEqual((said.returncode, before_draw), (0, (folder / "companies.csv").read_bytes()), said.stderr[-500:])
+                    continue
                 if (folder / "SEED.txt").exists() and program == "draw.py":              # this draw takes its pool and its seed by name
                     self.drawn_again(folder)
                     continue
