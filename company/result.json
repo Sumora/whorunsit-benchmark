@@ -1112,5 +1112,84 @@
   "Our test version searches with Linkup. The online version may use another search service.",
   "The fingerprint of the rule was made before the draw but published only after it (DEVIATIONS.md)."
  ],
- "extra_fields": "by_company has one string for each fact ('-': not asked about this company). p and hardest_p: exact test over companies (signs turned), because facts of one company hang together; mcnemar_p: the same over single facts. hardest: unsettled answers of the other tool count as right, ours do not. offered_*: only the facts the other tool offers. range_facts: Wilson 95%; range_companies: 95% when companies are drawn again."
+ "extra_fields": "by_company has one string for each fact ('-': not asked about this company). p and hardest_p: exact test over companies (signs turned), because facts of one company hang together; mcnemar_p: the same over single facts. hardest: unsettled answers of the other tool count as right, ours do not. offered_*: only the facts the other tool offers. range_facts: Wilson 95%; range_companies: 95% when companies are drawn again. where_the_lead_comes_from (where.py) was looked at after the result was known; without_second_asking (score_first.py): see DEVIATIONS.md, point 1.",
+ "where_the_lead_comes_from": [
+  {
+   "what": "companies whose website crawl4ai could open",
+   "companies": 51,
+   "facts": 357,
+   "right_sumora": 250,
+   "right_other": 247,
+   "p": 0.81
+  },
+  {
+   "what": "companies where crawl4ai gave at least one fact",
+   "companies": 48,
+   "facts": 336,
+   "right_sumora": 245,
+   "right_other": 247,
+   "p": 0.866
+  },
+  {
+   "what": "companies where crawl4ai gave no fact",
+   "companies": 12,
+   "facts": 84,
+   "right_sumora": 36,
+   "right_other": 0,
+   "p": 0.00781
+  },
+  {
+   "what": "companies whose website scrapegraphai could open",
+   "companies": 55,
+   "facts": 385,
+   "right_sumora": 272,
+   "right_other": 222,
+   "p": 0.00319
+  },
+  {
+   "what": "companies where scrapegraphai gave at least one fact",
+   "companies": 42,
+   "facts": 294,
+   "right_sumora": 220,
+   "right_other": 222,
+   "p": 0.856
+  },
+  {
+   "what": "companies where scrapegraphai gave no fact",
+   "companies": 18,
+   "facts": 126,
+   "right_sumora": 61,
+   "right_other": 0,
+   "p": 0.000244
+  }
+ ],
+ "without_second_asking": [
+  {
+   "id": "crawl4ai",
+   "right": 247,
+   "wrong": 12,
+   "unsettled": 3,
+   "nothing": 158,
+   "companies_asked_again": 3,
+   "right_with_second_asking": 247
+  },
+  {
+   "id": "scrapegraphai",
+   "right": 210,
+   "wrong": 12,
+   "unsettled": 4,
+   "nothing": 194,
+   "companies_asked_again": 5,
+   "right_with_second_asking": 222
+  },
+  {
+   "id": "fire-enrich",
+   "right": 44,
+   "wrong": 10,
+   "unsettled": 3,
+   "nothing": 188,
+   "companies_asked_again": 4,
+   "right_with_second_asking": 47
+  }
+ ]
 }

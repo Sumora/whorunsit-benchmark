@@ -148,6 +148,8 @@ class Published(unittest.TestCase):
                 if (folder / "SEED.txt").exists() and program == "draw.py":              # this draw takes its pool and its seed by name
                     self.drawn_again(folder)
                     continue
+                if program == "score.py" and (folder / "count.py").exists():             # it runs score.py and adds what was counted besides
+                    program = "count.py"
                 said = subprocess.run([sys.executable, program], cwd=folder, capture_output=True, text=True)
                 self.assertEqual(said.returncode, 0, f"{folder}/{program}: {said.stderr[-500:]}")
                 self.assertNotIn("NOT THE SAME", said.stdout, folder)

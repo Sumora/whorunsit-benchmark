@@ -76,7 +76,8 @@ Overture and People Data Labs do not hold all seven kinds of facts. Our finder h
 ## Count it again
 Python 3.10 or newer, nothing to install:
 ```
-python3 bench.py score --question people        # counts the votes again, also with --question company
+python3 bench.py score --question people        # counts the votes again
+(cd company && python3 count.py)                # the same for the company facts
 (cd people && python3 draw.py)                  # draws the companies again
 shasum -a 256 -c people/FROZEN.sha256           # from the main folder: are these the files that were frozen?
 (cd company && shasum -a 256 -c FROZEN.sha256)
