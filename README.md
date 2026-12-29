@@ -5,7 +5,7 @@
 | Question | Tests | Folder |
 |---|---|---|
 | Who runs this company? | 28 December, 79 companies; 29 December, 30 new companies | [`people/`](people) |
-| What does it do, where, since when, how big? | 29 December, 60 companies, 420 facts | [`company/`](company) |
+| What does it do, where, since when, how big? | 28 December, 60 companies, 420 facts | [`company/`](company) |
 | What happened there lately? | being tested now, [the rule was fixed before the draw](FROZEN-2026-12-29.md) | follows |
 
 **We made these tests and one of the tools in them is ours.** So don't take our word for it. The rule, the draw, the adapters and every vote are here. One command counts everything again, and you can run your own test, with your own tool, by the same steps.
@@ -43,7 +43,7 @@ What does hold: our finder was right more often than ScrapeGraphAI (12 companies
 
 [The rule](people/RULE.md) · [everything that went another way](people/DEVIATIONS.md) · [the votes](people/votes.csv) · [the first round, 28 December, with 79 companies](people/2026-12-28)
 
-## What are the facts about this company? 29 December
+## What are the facts about this company? 28 December
 60 companies, seven facts each: what it does, industry, country, town, year founded, size, registered name. All open-source tools used the same small model.
 
 | | asked | right facts | wrong | not settled | said nothing | half of the answers within | cost for one company |
