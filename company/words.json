@@ -1,0 +1,17 @@
+{"we_lose": [
+ "Size: we give the right size for 4 of 60 companies, the free People Data Labs file for 23.",
+ "Websites that can be opened: there we are not ahead of Crawl4AI (250 right facts to 247 at the 51 companies whose website it could open). Nearly our whole lead (31 of 34 facts) comes from the 9 companies whose website it could not open; at 8 of them we took the facts out of a web search.",
+ "The same with ScrapeGraphAI: at the 42 companies where it gave any fact, it has 222 right facts and we have 220.",
+ "Crawl4AI Cloud answers faster (half of the answers in 1.2 seconds, ours 5.8) and costs less (0.06 cents a company at its price; ours costs us 0.30 cents and is sold for half a cent).",
+ "People Data Labs and Overture cost nothing.",
+ "We say nothing on 126 of the 420 facts: 55 of them are sizes, 26 legal names, 21 founding years.",
+ "Legal name: Crawl4AI has 6 right ones that we do not have (we have 10 that it does not have)."],
+"limits": [
+ "60 companies: the lead over Crawl4AI (281 to 247 right facts, p = 0.02) is just beyond chance, not more.",
+ "Crawl4AI and ScrapeGraphAI read websites and have no search in this set-up, as in their own docs; ours has one and used it for 14 companies. With a search beside them they might do as well.",
+ "fire-enrich is made for much bigger models (its code names gpt-5). Here it had the same small model as all others, a self-hosted Firecrawl and another search service than its own. This is no verdict on fire-enrich as its makers run it. It was asked about 35 companies only.",
+ "The People Data Labs copy is from July 2025. A newer one exists behind a form.",
+ "Crawl4AI Cloud was asked about 56 companies, then our credit was used up.",
+ "The readers are language models. Their web search was used up on the way (the six of them shared one limit), after that they opened pages directly. So sizes above all stayed unsettled; 21 of the 47 unsettled answers are from People Data Labs. The hardest case counts them all against us. Several readers saw some values before they had finished their own research.",
+ "Our test version searches with Linkup. The online version may use another search service.",
+ "The fingerprint of the rule was made before the draw but published only after it (DEVIATIONS.md)."]}

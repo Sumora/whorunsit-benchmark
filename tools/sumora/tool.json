@@ -1,0 +1,16 @@
+{
+ "name": "Sumora Free API (the finder)",
+ "version": "2645fa3 (29 Dec 2026)",
+ "kind": "open source",
+ "licence": "MIT",
+ "url": "https://github.com/Sumora/people-api",
+ "questions": [
+  "people"
+ ],
+ "install": "pip install \"people-finder[vertex] @ git+https://github.com/Sumora/people-api@2645fa309dcac7ad28d597082ca31258736fbda4#subdirectory=finder\"",
+ "needs": [
+  "GEMINI_API_KEY or GOOGLE_SERVICE_ACCOUNT",
+  "LINKUP_API_KEY (or another search, see its README)"
+ ],
+ "setup": "As it comes, with Linkup as the search."
+}

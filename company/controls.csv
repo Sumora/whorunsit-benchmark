@@ -1,0 +1,55 @@
+website,field,value,truth
+fentimans.com,what,Makes and sells botanically brewed soft drinks and mixers.,right
+fentimans.com,town,Hexham,right
+fentimans.com,country,United Kingdom,right
+fentimans.com,founded,1905,right
+fentimans.com,industry,Beverages,right
+fentimans.com,town,Leeds,wrong
+fentimans.com,founded,1962,wrong
+fentimans.com,industry,Wine wholesale,wrong
+fentimans.com,what,"Runs a chain of tea rooms and bakeries in the north of England.",wrong
+lodgecastiron.com,what,Makes cast iron cookware such as skillets and Dutch ovens.,right
+lodgecastiron.com,town,South Pittsburg,right
+lodgecastiron.com,country,United States,right
+lodgecastiron.com,founded,1896,right
+lodgecastiron.com,size,501-1000,right
+lodgecastiron.com,town,Pittsburgh,wrong
+lodgecastiron.com,founded,1977,wrong
+lodgecastiron.com,size,1-10,wrong
+lodgecastiron.com,industry,Hospitality,wrong
+wafios.com,what,"Builds machines that bend and form wire and tube, and spring making machines.",right
+wafios.com,town,Reutlingen,right
+wafios.com,country,Germany,right
+wafios.com,founded,1893,right
+wafios.com,legal_name,WAFIOS AG,right
+wafios.com,town,Dortmund,wrong
+wafios.com,founded,1951,wrong
+wafios.com,legal_name,WAFIOS GmbH & Co. KG,wrong
+wafios.com,country,Austria,wrong
+mutti-parma.com,what,"Makes tomato products such as passata, chopped tomatoes and tomato paste.",right
+mutti-parma.com,country,Italy,right
+mutti-parma.com,industry,Food production,right
+mutti-parma.com,legal_name,Mutti S.p.A.,right
+mutti-parma.com,town,Montechiarugolo,right
+mutti-parma.com,town,Naples,wrong
+mutti-parma.com,what,Makes and ripens Parma ham for shops and restaurants.,wrong
+mutti-parma.com,size,1-10,wrong
+mutti-parma.com,founded,1978,wrong
+blundstone.com,what,Designs and sells leather boots and work footwear.,right
+blundstone.com,town,Hobart,right
+blundstone.com,country,Australia,right
+blundstone.com,founded,1870,right
+blundstone.com,industry,Footwear,right
+blundstone.com,town,Melbourne,wrong
+blundstone.com,founded,1998,wrong
+blundstone.com,country,New Zealand,wrong
+blundstone.com,industry,Outdoor travel agency,wrong
+royalselangor.com,what,Makes and sells pewter tableware and gifts.,right
+royalselangor.com,town,Kuala Lumpur,right
+royalselangor.com,country,Malaysia,right
+royalselangor.com,founded,1885,right
+royalselangor.com,legal_name,Royal Selangor International Sdn Bhd,right
+royalselangor.com,town,Penang,wrong
+royalselangor.com,founded,1957,wrong
+royalselangor.com,country,Indonesia,wrong
+royalselangor.com,industry,Hotels,wrong

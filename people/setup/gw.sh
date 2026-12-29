@@ -1,0 +1,2 @@
+cd /mnt/swarm/tmp/bench-people; mkdir -p gw; cp gateway.py gw/; sudo -n docker build -q -t bench-people-gw -f gw/Dockerfile.gateway gw; sudo -n docker rm -f bp-gw >/dev/null; sudo -n docker run -d --name bp-gw --network bench-people --ip 172.29.77.90 --env-file $PWD/secret/linkup.env -e MOST="$MOST" -v $PWD/secret/sa.json:/key.json:ro -v $PWD/log:/log bench-people-gw >/dev/null
+for c in bp-gw; do sudo -n docker run --rm --network container:$c --cap-add NET_ADMIN alpine ip route add blackhole 169.254.169.254/32; done

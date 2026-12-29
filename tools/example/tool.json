@@ -1,0 +1,13 @@
+{
+ "name": "Example to copy",
+ "version": "1",
+ "kind": "open source",
+ "licence": "MIT",
+ "url": "https://github.com/Sumora/whorunsit-benchmark",
+ "questions": [
+  "people"
+ ],
+ "install": "nothing",
+ "needs": [],
+ "setup": "Reads the front page only."
+}

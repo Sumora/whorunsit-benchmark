@@ -1,0 +1,380 @@
+{
+ "question": "people",
+ "asked_on": "2026-12-29",
+ "companies": 30,
+ "unit": "one company: did the tool name the person who runs it today",
+ "tools": [
+  {
+   "id": "sumora",
+   "asked": 30,
+   "right": 23,
+   "wrong": 2,
+   "unsettled": 0,
+   "nothing": 5,
+   "right_range": [
+    59,
+    88
+   ],
+   "named_right_range": [
+    75,
+    98
+   ],
+   "failed": 0,
+   "median_s": 6.0,
+   "p90_s": 19.1,
+   "usd_per_company": 0.01079,
+   "searches_per_company": 1.8,
+   "by_company": "rrnrrrrrrwrnwrnrrrrrrrnrrrrnrr",
+   "name": "Sumora Free API (the finder)",
+   "version": "2645fa3 (29 Dec 2026)",
+   "kind": "open source",
+   "licence": "MIT",
+   "url": "https://github.com/Sumora/people-api",
+   "setup": "As it comes, with Linkup as the search.",
+   "usd_kind": "own cost"
+  },
+  {
+   "id": "local-deep-research",
+   "asked": 30,
+   "right": 22,
+   "wrong": 3,
+   "unsettled": 0,
+   "nothing": 5,
+   "right_range": [
+    56,
+    86
+   ],
+   "named_right_range": [
+    70,
+    96
+   ],
+   "failed": 0,
+   "median_s": 8.5,
+   "p90_s": 22.4,
+   "usd_per_company": 0.0184,
+   "searches_per_company": 2.5,
+   "by_company": "rrrrrrrrrwrnrrnrrrrnrrrrrnnwrw",
+   "name": "Local Deep Research",
+   "version": "2.1.1",
+   "kind": "open source",
+   "licence": "MIT",
+   "url": "https://github.com/LearningCircuit/local-deep-research",
+   "setup": "quick_summary(), default settings and strategy (langgraph-agent), SearXNG door as the search.",
+   "usd_kind": "own cost"
+  },
+  {
+   "id": "ceo-finder",
+   "asked": 30,
+   "right": 17,
+   "wrong": 10,
+   "unsettled": 1,
+   "nothing": 2,
+   "right_range": [
+    39,
+    73
+   ],
+   "named_right_range": [
+    42,
+    76
+   ],
+   "failed": 0,
+   "median_s": 2.6,
+   "p90_s": 15.5,
+   "usd_per_company": 0.00893,
+   "searches_per_company": 1.6,
+   "by_company": "uwnrrrwrrwrwwrwrrrrrrwnrrrrwww",
+   "name": "CEO Finder",
+   "version": "5ee0ca2 (24 Nov 2026)",
+   "kind": "open source",
+   "licence": "MIT",
+   "url": "https://github.com/Aboodseada1/CEO-Finder",
+   "setup": "Its own function find_company_ceo() with the website as input.",
+   "usd_kind": "own cost"
+  },
+  {
+   "id": "scrapegraphai",
+   "asked": 30,
+   "right": 11,
+   "wrong": 3,
+   "unsettled": 0,
+   "nothing": 16,
+   "right_range": [
+    22,
+    54
+   ],
+   "named_right_range": [
+    52,
+    92
+   ],
+   "failed": 7,
+   "median_s": 6.3,
+   "p90_s": 11.2,
+   "usd_per_company": 0.01208,
+   "searches_per_company": 1.0,
+   "by_company": "wrwrnnrnnnrnwnnnnrnrrnnnnrrnrr",
+   "name": "ScrapeGraphAI",
+   "version": "2.3.1",
+   "kind": "open source",
+   "licence": "MIT",
+   "url": "https://github.com/ScrapeGraphAI/Scrapegraph-ai",
+   "setup": "SearchGraph with its default of three pages, SearXNG door as the search.",
+   "usd_kind": "own cost"
+  },
+  {
+   "id": "whorunsit",
+   "asked": 30,
+   "right": 10,
+   "wrong": 3,
+   "unsettled": 0,
+   "nothing": 17,
+   "right_range": [
+    19,
+    51
+   ],
+   "named_right_range": [
+    50,
+    92
+   ],
+   "failed": 0,
+   "median_s": 7.8,
+   "p90_s": 19.2,
+   "usd_per_company": 0.00036,
+   "searches_per_company": 0.0,
+   "by_company": "nrnrnnnnnnrnwnnwnnnrrnnrrrrnrw",
+   "name": "whorunsit",
+   "version": "0.1.1",
+   "kind": "open source",
+   "licence": "MIT",
+   "url": "https://github.com/Sumora/whorunsit",
+   "setup": "As it comes. It reads the company's own website and registers and uses no web search.",
+   "usd_kind": "own cost"
+  },
+  {
+   "id": "treg",
+   "asked": 9,
+   "right": 2,
+   "wrong": 3,
+   "unsettled": 0,
+   "nothing": 4,
+   "right_range": [
+    6,
+    55
+   ],
+   "named_right_range": [
+    12,
+    77
+   ],
+   "failed": 0,
+   "median_s": 3.5,
+   "p90_s": 8.1,
+   "usd_per_company": 0.00256,
+   "searches_per_company": null,
+   "by_company": "nrnwwnwnr---------------------",
+   "name": "Treg, people search",
+   "version": "API of 29 Dec 2026",
+   "kind": "service",
+   "licence": "service",
+   "url": "https://treg.to",
+   "setup": "treg.people.search:flash, website and titles, 5 rows, strict filters, a second list of titles if the first names nobody. Its sources LeadMagic, QuickEnrich and GetLeads.io are left out because of their terms or for want of them.",
+   "usd_kind": "price"
+  }
+ ],
+ "pairs": [
+  {
+   "a": "sumora",
+   "b": "local-deep-research",
+   "companies": 30,
+   "only_a": 4,
+   "only_b": 3,
+   "p": 1.0,
+   "hardest": [
+    4,
+    3
+   ],
+   "hardest_p": 1.0
+  },
+  {
+   "a": "sumora",
+   "b": "ceo-finder",
+   "companies": 30,
+   "only_a": 6,
+   "only_b": 0,
+   "p": 0.03125,
+   "hardest": [
+    5,
+    0
+   ],
+   "hardest_p": 0.0625
+  },
+  {
+   "a": "sumora",
+   "b": "scrapegraphai",
+   "companies": 30,
+   "only_a": 12,
+   "only_b": 0,
+   "p": 0.00048828125,
+   "hardest": [
+    12,
+    0
+   ],
+   "hardest_p": 0.00048828125
+  },
+  {
+   "a": "sumora",
+   "b": "whorunsit",
+   "companies": 30,
+   "only_a": 13,
+   "only_b": 0,
+   "p": 0.000244140625,
+   "hardest": null,
+   "hardest_p": null
+  },
+  {
+   "a": "sumora",
+   "b": "treg",
+   "companies": 9,
+   "only_a": 6,
+   "only_b": 0,
+   "p": 0.03125,
+   "hardest": [
+    6,
+    0
+   ],
+   "hardest_p": 0.03125
+  },
+  {
+   "a": "local-deep-research",
+   "b": "ceo-finder",
+   "companies": 30,
+   "only_a": 8,
+   "only_b": 3,
+   "p": 0.2265625,
+   "hardest": null,
+   "hardest_p": null
+  },
+  {
+   "a": "local-deep-research",
+   "b": "scrapegraphai",
+   "companies": 30,
+   "only_a": 15,
+   "only_b": 4,
+   "p": 0.0192108154296875,
+   "hardest": null,
+   "hardest_p": null
+  },
+  {
+   "a": "local-deep-research",
+   "b": "whorunsit",
+   "companies": 30,
+   "only_a": 15,
+   "only_b": 3,
+   "p": 0.007537841796875,
+   "hardest": null,
+   "hardest_p": null
+  },
+  {
+   "a": "local-deep-research",
+   "b": "treg",
+   "companies": 9,
+   "only_a": 7,
+   "only_b": 0,
+   "p": 0.015625,
+   "hardest": null,
+   "hardest_p": null
+  },
+  {
+   "a": "ceo-finder",
+   "b": "scrapegraphai",
+   "companies": 30,
+   "only_a": 10,
+   "only_b": 4,
+   "p": 0.1795654296875,
+   "hardest": null,
+   "hardest_p": null
+  },
+  {
+   "a": "ceo-finder",
+   "b": "whorunsit",
+   "companies": 30,
+   "only_a": 9,
+   "only_b": 2,
+   "p": 0.0654296875,
+   "hardest": null,
+   "hardest_p": null
+  },
+  {
+   "a": "ceo-finder",
+   "b": "treg",
+   "companies": 9,
+   "only_a": 4,
+   "only_b": 1,
+   "p": 0.375,
+   "hardest": null,
+   "hardest_p": null
+  },
+  {
+   "a": "scrapegraphai",
+   "b": "whorunsit",
+   "companies": 30,
+   "only_a": 3,
+   "only_b": 2,
+   "p": 1.0,
+   "hardest": null,
+   "hardest_p": null
+  },
+  {
+   "a": "scrapegraphai",
+   "b": "treg",
+   "companies": 9,
+   "only_a": 2,
+   "only_b": 1,
+   "p": 1.0,
+   "hardest": null,
+   "hardest_p": null
+  },
+  {
+   "a": "whorunsit",
+   "b": "treg",
+   "companies": 9,
+   "only_a": 1,
+   "only_b": 1,
+   "p": 1.0,
+   "hardest": [
+    1,
+    1
+   ],
+   "hardest_p": 1.0
+  }
+ ],
+ "readers": {
+  "planted_wrong": 12,
+  "caught": 11,
+  "known_right": 8,
+  "confirmed": 7,
+  "agree": 58,
+  "of": 68
+ },
+ "nobody_right_on": 4,
+ "sumora_by_its_own_word": {
+  "nobody: nothing": 5,
+  "likely: right": 4,
+  "likely: wrong": 2,
+  "sure: right": 19
+ },
+ "we_lose": [
+  "Local Deep Research, a free open-source research agent that was not even made for this question, was right on 22 of 30 companies and we on 23. That is a tie. On three companies it was right and we were not.",
+  "CEO Finder, a small free project, was right on 17 of 30. It took 2.6 seconds and 0.89 cents for a company, we 6.0 seconds and 1.08 cents. We alone were right on 6 companies and it on none, but our lead does not hold when its doubtful name counts as right (p = 0.06), so we do not call ourselves better.",
+  "We were not right on 7 of 30 companies: on 5 we named nobody and on 2 a wrong person. Both wrong names were marked 'likely', and only 4 of our 6 'likely' names were right.",
+  "whorunsit, our own free tool without a web search, named nobody on 17 of 30 companies, and 3 of its 13 names were wrong. In the first round it had 1 wrong name out of 16."
+ ],
+ "limits": [
+  "30 companies are few. We drew 60, but the searches we could pay for ended after 30. With 95% certainty the true share lies between 59 and 88% for our finder and between 56 and 86% for Local Deep Research.",
+  "Treg was asked about 9 of the 30 companies only, because our credit there ended, and without three of its sources whose terms do not allow this use or could not be found. From 9 companies nobody can say how good it is.",
+  "We made this test, and we chose the model and the web search. They are the ones our own finder was built with. The other tools might do better with a larger model or with their own settings.",
+  "The open-source tools normally search with SearXNG. From our server its search engines refused to answer, so all of them were given the search that our finder uses in this test (Linkup).",
+  "GPT Researcher and Vane have adapters here but no numbers: with them our searches would have ended after less than half as many companies.",
+  "The readers were AI models (Claude Opus), not people. Their web search ran out near the end, and the third reader, who decided 10 of 68 names, searched with Linkup like most of the tools.",
+  "The fingerprint of the rule was put into the public repository only after the draw. The time stamp servers say 23:18 UTC by their own clocks, but the Bitcoin proof is of 23:47, 15 minutes after the draw.",
+  "The seconds come from a busy server. The server behind our public API may use another web search than this test, so its answers and times can differ."
+ ]
+}

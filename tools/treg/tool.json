@@ -1,0 +1,16 @@
+{
+ "name": "Treg, people search",
+ "version": "API of 29 Dec 2026",
+ "kind": "service",
+ "licence": "service",
+ "url": "https://treg.to",
+ "questions": [
+  "people"
+ ],
+ "install": "nothing",
+ "needs": [
+  "TREG_TOKEN",
+  "TREG_STOP_AT (dollars of credit you want to keep)"
+ ],
+ "setup": "treg.people.search:flash, website and titles, 5 rows, strict filters, a second list of titles if the first names nobody. Its sources LeadMagic, QuickEnrich and GetLeads.io are left out because of their terms or for want of them."
+}

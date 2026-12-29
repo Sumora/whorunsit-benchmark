@@ -1,0 +1,18 @@
+{
+ "name": "ScrapeGraphAI",
+ "version": "2.3.1",
+ "kind": "open source",
+ "licence": "MIT",
+ "url": "https://github.com/ScrapeGraphAI/Scrapegraph-ai",
+ "questions": [
+  "people"
+ ],
+ "install": "pip install scrapegraphai==2.3.1 playwright && playwright install chromium  (Python 3.12)",
+ "needs": [
+  "SEARXNG_URL",
+  "OPENAI_API_KEY",
+  "OPENAI_BASE_URL",
+  "BENCH_MODEL"
+ ],
+ "setup": "SearchGraph with its default of three pages, SearXNG door as the search."
+}

@@ -1,0 +1,19 @@
+{
+ "name": "CEO Finder",
+ "version": "5ee0ca2 (24 Nov 2026)",
+ "kind": "open source",
+ "licence": "MIT",
+ "url": "https://github.com/Aboodseada1/CEO-Finder",
+ "questions": [
+  "people"
+ ],
+ "install": "git clone https://github.com/Aboodseada1/CEO-Finder && git -C CEO-Finder checkout 5ee0ca2ae30514d56aebd6de1d1b35fdcfa69ede && pip install requests openai",
+ "needs": [
+  "CEO_FINDER (that folder)",
+  "SEARXNG_URL",
+  "OPENAI_API_KEY",
+  "OPENAI_BASE_URL (if not OpenAI)",
+  "BENCH_MODEL"
+ ],
+ "setup": "Its own function find_company_ceo() with the website as input."
+}

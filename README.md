@@ -1,91 +1,111 @@
-# Who runs this company? A blind test
+# Which tool finds it, given only a company's website?
 
-**[See it as a page](https://trysumora.com/people-api)** · 28 and 29 December 2026. Given **only a company's website address**, name the person who runs it today.
+**[See it as a page](https://trysumora.com/benchmark)** · blind tests by Sumora · December 2026
 
-[![79 tiles, one per company: the test build right on 52](board.png)](https://trysumora.com/people-api)
+| Question | Tests | Folder |
+|---|---|---|
+| Who runs this company? | 28 December, 79 companies; 29 December, 30 new companies | [`people/`](people) |
+| What does it do, where, since when, how big? | 29 December, 60 companies, 420 facts | [`company/`](company) |
+| What happened there lately? | being tested now, [the rule was fixed before the draw](FROZEN-2026-12-29.md) | follows |
 
-Each tile is one company, easiest first; the picture shows our test build of 28 December. On [the page](https://trysumora.com/people-api) you can turn the board to the other tools.
+**We made these tests and one of the tools in them is ours.** So don't take our word for it. The rule, the draw, the adapters and every vote are here. One command counts everything again, and you can run your own test, with your own tool, by the same steps.
 
-![Right names out of 79 companies](chart.svg)
+## Who runs this company? 29 December
+Every tool got a website address and nothing else, and was asked once. All open-source tools used the same small model and the same web search.
 
-| 79 companies | right | wrong | not settled | named nobody | of its names, right |
-|---|---|---|---|---|---|
-| **Sumora Free API**, online and [open source](https://github.com/Sumora/people-api) (three hours later) | **49 (62%)** | 12 | 3 | 15 | 77% |
-| Sumora, test build of the product, not live (28 December) | 52 (66%) | 12 | 7 | 8 | 73% |
-| **Treg**, people search | 24 (30%) | 12 | 5 | 38 | 59% |
-| **Monid**, people search | 17 (22%) | 14 | 2 | 46 | 52% |
-| **whorunsit** 0.1.0, our free [open-source tool](https://github.com/Sumora/whorunsit) | 15 (19%) | 1 | 0 | 63 | 94% |
+| | asked | right | wrong | named nobody | half of the answers within | cost for one company |
+|---|---|---|---|---|---|---|
+| **[Sumora Free API](https://github.com/Sumora/people-api)**, the finder, ours, open source | 30 | **23** (59 to 88%) | 2 | 5 | 6.0 s | 1.08 cents |
+| **[Local Deep Research](https://github.com/LearningCircuit/local-deep-research)**, open source | 30 | **22** (56 to 86%) | 3 | 5 | 8.5 s | 1.84 cents |
+| **[CEO Finder](https://github.com/Aboodseada1/CEO-Finder)**, open source | 30 | 17 (39 to 73%) | 10, and 1 not settled | 2 | 2.6 s | 0.89 cents |
+| **[ScrapeGraphAI](https://github.com/ScrapeGraphAI/Scrapegraph-ai)**, open source | 30 | 11 (22 to 54%) | 3 | 16 | 6.3 s | 1.21 cents |
+| **[whorunsit](https://github.com/Sumora/whorunsit)**, ours, open source, no web search | 30 | 10 (19 to 51%) | 3 | 17 | 7.8 s | 0.04 cents |
 
-**We made this test and we sell one of these tools.** So don't take our word for it. Every vote is in this folder, and two commands repeat the draw and the count:
+In brackets: where the true share lies with 95% certainty. The cost is what the model and the searches cost by their price lists, not what a service charges.
 
+**Treg**, a service, was asked about only the first 9 of these companies, because our credit there ended: 2 right, 3 wrong, 4 times nobody. On the same 9 our finder was right 8 times and Local Deep Research 9 times. Nine companies are too few for a ranking, and three of Treg's sources were left out because of their terms.
+**Monid** is in the first round and not in this one, because we read the terms of FuseAI, the source behind its people search, only before the second round. They say nothing about tests, but they do not allow "automated systems or scripts", so we left it out to be safe.
+
+### Where we lose
+- **Local Deep Research is as good as we are.** It is a general research agent, free, and not even made for this question. It was right on 3 companies where we were not, we on 4 where it was not.
+- **CEO Finder is quicker and costs less than ours.** We alone were right on 6 companies, it on none. But if its one doubtful name counts as right, that lead is no longer certain (p = 0.06), so by our own rule we do not say "better".
+- **We were not right on 7 of 30.** Five times we named nobody, twice a wrong person. Both wrong names carried our word "likely"; only 4 of 6 "likely" names were right. All 19 "sure" ones were.
+- **whorunsit**, our free tool, named nobody on more than half of the companies, and 3 of its 13 names were wrong.
+
+What does hold: our finder was right more often than ScrapeGraphAI (12 companies to none, p = 0.0005, also in the hardest case).
+
+### What this cannot tell you
+- **30 companies are few.** We drew 60; our searches ended after 30.
+- We chose the model and the search, and they are the ones our finder was built with. Another model could change the order.
+- These open-source tools normally search with SearXNG. From our server its search engines refused us, so every tool got Linkup.
+- The readers were AI models. Of 12 wrong names planted among the others they called none right (11 wrong, 1 not settled). Of 8 names known to be right they called none wrong (7 right, 1 not settled).
+- The fingerprint of the rule was public only after the draw at 23:32 UTC. Our [time stamp file](people/FROZEN.sha256.ots) does not close that gap: its servers say 23:18 by their own clocks, but the Bitcoin proof is of 23:47.
+
+[The rule](people/RULE.md) · [everything that went another way](people/DEVIATIONS.md) · [the votes](people/votes.csv) · [the first round, 28 December, with 79 companies](people/2026-12-28)
+
+## What are the facts about this company? 29 December
+60 companies, seven facts each: what it does, industry, country, town, year founded, size, registered name. All open-source tools used the same small model.
+
+| | asked | right facts | wrong | not settled | said nothing | half of the answers within | cost for one company |
+|---|---|---|---|---|---|---|---|
+| **[Sumora Free API](https://github.com/Sumora/people-api)**, the company finder, ours, open source | 60 | **281** of 420 (67%) | 7 | 6 | 126 | 5.8 s | 0.30 cents |
+| **[Crawl4AI](https://github.com/unclecode/crawl4ai)**, open source | 60 | **247** (59%) | 12 | 3 | 158 | 10.4 s | 0.51 cents |
+| **[ScrapeGraphAI](https://github.com/ScrapeGraphAI/Scrapegraph-ai)**, open source | 60 | 222 (53%) | 12 | 4 | 182 | 9.6 s | 0.54 cents |
+| **[People Data Labs, Free Company Dataset](https://docs.peopledatalabs.com/docs/free-company-dataset)**, open data, copy of July 2025 | 60 | 151 (36%) | 24 | 21 | 224 | | free |
+| **[Crawl4AI Cloud](https://crawl4ai.com)**, a service | 56 | 139 of 392 (36%) | 8 | 3 | 242 | 1.2 s | 0.06 cents (its price) |
+| **[Overture Maps](https://docs.overturemaps.org/guides/places/)**, open data | 60 | 81 (19%) | 26 | 2 | 311 | | free |
+| **[fire-enrich](https://github.com/firecrawl/fire-enrich)** with self-hosted Firecrawl, open source | 35 | 47 of 245 (19%) | 10 | 3 | 185 | 22 s | 2.82 cents |
+| The same small model alone, as a yardstick | 60 | 102 (24%) | 24 | 5 | 289 | 0.8 s | 0.03 cents |
+
+Overture and People Data Labs do not hold all seven kinds of facts. Our finder had more right facts than every other tool here, also when every unsettled fact goes against us. Over Crawl4AI that is just beyond chance (p = 0.02).
+
+### Where we lose
+- **On websites that open we are not ahead.** At the 51 companies whose website Crawl4AI could open, we have 250 right facts and it has 247. At the 42 where ScrapeGraphAI gave any fact, it has 222 and we have 220. Our lead comes from websites that they could not read, mostly through our web search. With a search beside them they might do as well.
+- **Size:** we give the right size for 4 of 60 companies, the free People Data Labs file for 23.
+- **Crawl4AI Cloud** answers faster and costs less.
+- **We say nothing on 126 of 420 facts.**
+
+### What this cannot tell you
+- fire-enrich is written for much bigger models than the one used here. This is no verdict on it.
+- We repaired three faults in our own set-up of other tools after the draw and asked those companies again. That could only help them; without it ScrapeGraphAI would have 210 and fire-enrich 44.
+- The readers were AI models, and their web searches ran out on the way. They caught all 54 planted wrong values and confirmed 29 of 30 known right ones.
+- The fingerprint of this rule, too, was public only after the draw.
+
+[The rule](company/RULE.md) · [everything that went another way](company/DEVIATIONS.md) · [the votes](company/votes.csv) · `cd company && python3 count.py` counts everything again
+
+## Count it again
+Python 3.10 or newer, nothing to install:
 ```
-python3 draw.py     # draws the same 79 companies again from the pool of 10,779
-python3 score.py    # counts everything again from the readers' votes
+python3 bench.py score --question people        # counts the votes again, also with --question company
+(cd people && python3 draw.py)                  # draws the companies again
+shasum -a 256 -c people/FROZEN.sha256           # from the main folder: are these the files that were frozen?
+(cd company && shasum -a 256 -c FROZEN.sha256)
+python3 -m unittest discover tests              # checks all of it
 ```
 
-## The version you can use: Sumora Free API
-On 28 December we tested a build that nobody outside could try. That is not good enough for a public test, so a few hours later (29 December in India) we asked the version that went online that night, once, about the same 79 companies. In the files it is called **Online**. It searched the web with Linkup. Since then the search behind our server has changed and some rules got stricter, so the answers of today can differ.
+## Run it yourself
+```
+python3 bench.py tools                          # which tools there are, and what each one needs
+pip install whorunsit==0.1.1                    # this one needs only a key for a model: GEMINI_API_KEY
+python3 bench.py run   --tool whorunsit --question people --companies people/companies.csv --out my --first 10
+python3 bench.py judge --question people --companies people/companies.csv --out my
+python3 bench.py score --question people --companies people/companies.csv --out my
+```
+- **run** asks one tool, or several in turn with `--tool a,b,c`. Your keys come from environment variables; nothing is sent to us.
+- **judge** makes one shuffled list of all names, with wrong ones planted in it. Give it to people, or to any AI model that can search the web:
+  `BENCH_READER='claude -p --model opus --allowedTools WebSearch,WebFetch' python3 bench.py judge ... --read`
+- **score** counts. The names stay in `my/raw` and `my/judging`; please do not publish those two folders.
+- Tools that want SearXNG: give them your own, or start `LINKUP_API_KEY=... python3 door.py`, a small door that looks like SearXNG and asks Linkup.
+- Take companies of your own, or draw new ones from `people/pool.csv`: a tool that was tuned on these 30 proves nothing on them.
+- How we ran all tools in closed containers: [`people/setup/`](people/setup).
 
-- **Right on 49, Treg on 24, Monid on 17.** It alone was right on 29 companies against Treg (Treg alone: 4) and on 35 against Monid (Monid alone: 3).
-- With every unsettled name of theirs counted as right and none of ours: 29 to 9 against Treg (p = 0.002), 35 to 5 against Monid.
-- If every single name Treg gave had been right, Treg would have 41. Then our lead would not be certain any more (p = 0.26).
-- **Its "sure" was right 32 times out of 36,** its "likely" 17 out of 28.
-- **It is slower than Treg:** half of the answers came within 10.9 seconds, nine of ten within 32.
-- **What we could not make equal:** it ran about three hours after the others. Its code had been fixed before, on other companies, but we knew the results of 28 December by then. Its new names went to new readers by the same rule, mixed with planted wrong ones and known right ones (rounds 3 and 4 in `votes.csv`). An earlier version of it was run in round 3; it searched too much and was dropped because of its cost, before round 4.
-- You can repeat it: the code is in [people-api](https://github.com/Sumora/people-api), and `finder/compare.py` runs it over `companies.csv`.
-
-The rest of this page is about the first test, of 28 December.
-
-## What we found
-1. **Sumora named the right person about twice as often as the next tool.** It alone was right on 29 companies against Treg (Treg alone: 1) and on 36 against Monid (Monid alone: 1).
-2. **It holds when doubt goes against us.** Count every unsettled name of theirs as right and every unsettled one of ours as not right: 29 to 6 against Treg (p = 0.0001), 36 to 3 against Monid.
-3. **Even if every single name they gave had been right**, Treg would have 41 and Monid 33, still fewer than our 52. In that extreme case the lead over Treg is no longer statistically certain (p = 0.09).
-4. **Finding somebody at all is the hard part for the people searches.** Treg named nobody on 38 companies and Monid on 46.
-5. **Nobody was right on 26 of the 79.** This is not a solved problem, for us either.
-
-## Where we are not better
-- **We gave 12 wrong names, as many as Treg.** We named more people, so our share of right names is higher, but only about three in four are confirmed right.
-- **Our "sure" is not always right:** 33 of 36 were. Of the 35 we called "likely", 19 were right.
-- **We are not faster than Treg.** Half of the answers came within 4.1 seconds from both. Monid took 13.9 by its own clock, whorunsit 10.
-- **If a wrong name costs you more than no name, use whorunsit.** It names few people, and 15 of its 16 names were right.
-
-## What this test cannot tell you
-- **79 companies are few.** With 95% certainty the true share lies between 55 and 75% for Sumora, 21 and 41% for Treg, 14 and 32% for Monid. Whether Treg beats whorunsit, or Monid does, is not proven here.
-- **The readers were AI models** (Claude Opus), not people. They judge by what the public web says. Somebody who really runs a company but appears nowhere on the web would be judged unfairly, and that would hurt a contact database more than a tool that reads the web, like ours. That is why finding 3 is there.
-- **Treg and Monid also resell web search and much more.** Somebody could build a finder like ours out of them. We tested the people search they offer for this question. Our set-up of them may not be the best possible; it is in `rivals/`.
-- One of Treg's sources, LeadMagic, was left out because its terms do not allow benchmarks. By Treg's own numbers it finds somebody in 4 of 100 such calls.
-- No e-mail addresses and no telephone numbers were tested, and no big contact databases.
-- **We do not rank prices.** The Free API takes half a cent for each person it names and nothing for nobody (price of 29 December); in the test it cost us 1.33 cents a company. Of the test of 28 December: we were charged 0.25 cents a company at Treg and 0.43 at Monid. Ours is not a price but our own cost: 0.21 cents as long as our searches are free, 1.32 cents when they are not.
-
-## How it was done
-1. **First the rule, then the companies.** The tools, settings, judging and counting were frozen at 15:53 UTC, and the list of their hashes got a public time stamp (OpenTimestamps).
-2. **A draw nobody could steer.** The seed is [drand round 6768088](https://api.drand.sh/public/6768088), a public random number that did not exist until 16:01 UTC. 55 companies come from [People Data Labs' free company dataset](https://docs.peopledatalabs.com/docs/free-company-dataset) and 24 are winners of EU public tenders. Companies we had used before were taken out. Nobody looked at a website first, and dead ones stayed in.
-3. **The same question for all:** the website address, nothing else, asked once from the same computer. The same code picks one person out of Treg's and Monid's rows.
-4. **Blind judging.** Two readers looked up each name, each alone. They were not told that tools were compared. Where they differed, a third decided.
-5. **The readers were tested too.** We mixed in 21 wrong names: none was called right. We mixed in 15 names known to be right: all were called right. The first two readers agreed at once on 121 of 138.
-
-## What went wrong
-Everything is in [DEVIATIONS.md](DEVIATIONS.md). The two that matter:
-- **Our script first treated Monid unfairly.** It asked too often, hit Monid's request limit and counted the failed questions as "nobody". We threw those answers away and asked again. In the final count Monid has no failed question.
-- **Monid was finished with a second API key**, because our own account was let through only about once every eight minutes. Its names were therefore judged in a second round, by the same rule.
-
-## What we keep back, and why
-- **Names of people, and the answers of the other services.** We publish only right, wrong, not settled or nobody. The readers' votes show the websites they relied on, not the pages.
-- **Who supplies our web search.** This is a test of whole finders, not of their suppliers. The supplier of the test build does not allow publishing tests of its service, so we do not name it. One file name in the frozen list would give it away, so the list and its time stamp are not in this folder.
-
-## The files
-| | |
-|---|---|
-| `RULE.md` | the rule, word for word as frozen before the draw |
-| `DEVIATIONS.md` | everything that did not go by it, with times |
-| `BRIEF.md` | what the readers were told |
-| `companies.csv`, `pool.csv`, `draw.py` | the 79 companies, the pool, the draw |
-| `answers.csv` | per company and tool: named somebody or not, seconds, cost |
-| `votes.csv` | every reader's vote on every name, planted ones included |
-| `score.py` | the count |
-| `rivals/` | how we asked the other three tools |
+## Add your tool
+One file with one function: website in, answer with its source out. See [CONTRIBUTING.md](CONTRIBUTING.md). A new tool gets its numbers in the next test, on companies that nobody knows yet.
 
 ## Think a verdict is wrong?
-Open an issue with the website and a public source. If you are right, we correct it here and keep the old number visible. **Treg and Monid: if you would have set up your search differently, tell us how and we will run it on a new draw.**
+Open an issue with the website and a public source. If you are right, we correct it here and keep the old number visible. **If one of these tools is yours and you would have set it up differently, tell us how, and we will run it that way in the next test.**
 
-Company data: People Data Labs, CC BY 4.0, and the EU's Tenders Electronic Daily. Code: MIT.
+## What is not in here
+Names of people, and the answers of other services: only right, wrong, not settled or nobody. Some tools are missing because their terms forbid such a test, or because they would need an account that we do not have.
+
+Company data: People Data Labs, CC BY 4.0; the EU's Tenders Electronic Daily; OpenStreetMap, ODbL, © OpenStreetMap contributors; Wikidata, CC0. Code: MIT.

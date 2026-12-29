@@ -1,0 +1,19 @@
+{
+ "name": "GPT Researcher",
+ "version": "0.17.0 (release v3.9.1)",
+ "kind": "open source",
+ "licence": "Apache-2.0",
+ "url": "https://github.com/assafelovic/gpt-researcher",
+ "questions": [
+  "people"
+ ],
+ "install": "pip install gpt-researcher==0.17.0  (Python 3.12)",
+ "needs": [
+  "RETRIEVER=searx and SEARX_URL",
+  "FAST_LLM, SMART_LLM, STRATEGIC_LLM and EMBEDDING, such as openai:your-model",
+  "OPENAI_API_KEY",
+  "OPENAI_BASE_URL (if not OpenAI)",
+  "BENCH_MODEL"
+ ],
+ "setup": "conduct_research() and write_report(), default settings, SearXNG door as the search."
+}

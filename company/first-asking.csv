@@ -1,0 +1,13 @@
+website,tool,asked_at,seconds,tries,broke,facts_given
+egpv.nl,scrapegraphai,2026-12-28T23:44:53Z,3.07,1,,0
+gh-pflege.com,scrapegraphai,2026-12-28T23:50:24Z,4.45,1,,0
+elektro-toepler.de,scrapegraphai,2026-12-28T23:50:28Z,2.34,1,,0
+htsec.com,scrapegraphai,2026-12-28T23:44:22Z,30.95,1,,0
+adiabin.com,scrapegraphai,2026-12-28T23:48:14Z,15.33,1,,0
+htsec.com,crawl4ai,2026-12-28T23:46:46Z,31.2,1,,0
+adiabin.com,crawl4ai,2026-12-28T23:51:13Z,15.27,1,,0
+powertrans.com.tr,crawl4ai,2026-12-28T23:51:56Z,4.05,1,,0
+cesalud.com.ar,fire-enrich,2026-12-28T23:41:44Z,15.157,2,yes,0
+pouyasoft.ir,fire-enrich,2026-12-28T23:44:03Z,50.912,2,yes,0
+dextra.com.br,fire-enrich,2026-12-28T23:51:33Z,31.442,2,yes,0
+gh-pflege.com,fire-enrich,2026-12-28T23:55:50Z,19.628,2,yes,0

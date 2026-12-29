@@ -1,0 +1,18 @@
+{
+ "we_lose": [
+  "Local Deep Research, a free open-source research agent that was not even made for this question, was right on 22 of 30 companies and we on 23. That is a tie. On three companies it was right and we were not.",
+  "CEO Finder, a small free project, was right on 17 of 30. It took 2.6 seconds and 0.89 cents for a company, we 6.0 seconds and 1.08 cents. We alone were right on 6 companies and it on none, but our lead does not hold when its doubtful name counts as right (p = 0.06), so we do not call ourselves better.",
+  "We were not right on 7 of 30 companies: on 5 we named nobody and on 2 a wrong person. Both wrong names were marked 'likely', and only 4 of our 6 'likely' names were right.",
+  "whorunsit, our own free tool without a web search, named nobody on 17 of 30 companies, and 3 of its 13 names were wrong. In the first round it had 1 wrong name out of 16."
+ ],
+ "limits": [
+  "30 companies are few. We drew 60, but the searches we could pay for ended after 30. With 95% certainty the true share lies between 59 and 88% for our finder and between 56 and 86% for Local Deep Research.",
+  "Treg was asked about 9 of the 30 companies only, because our credit there ended, and without three of its sources whose terms do not allow this use or could not be found. From 9 companies nobody can say how good it is.",
+  "We made this test, and we chose the model and the web search. They are the ones our own finder was built with. The other tools might do better with a larger model or with their own settings.",
+  "The open-source tools normally search with SearXNG. From our server its search engines refused to answer, so all of them were given the search that our finder uses in this test (Linkup).",
+  "GPT Researcher and Vane have adapters here but no numbers: with them our searches would have ended after less than half as many companies.",
+  "The readers were AI models (Claude Opus), not people. Their web search ran out near the end, and the third reader, who decided 10 of 68 names, searched with Linkup like most of the tools.",
+  "The fingerprint of the rule was put into the public repository only after the draw. The time stamp servers say 23:18 UTC by their own clocks, but the Bitcoin proof is of 23:47, 15 minutes after the draw.",
+  "The seconds come from a busy server. The server behind our public API may use another web search than this test, so its answers and times can differ."
+ ]
+}

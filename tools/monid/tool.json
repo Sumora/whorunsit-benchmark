@@ -1,0 +1,16 @@
+{
+ "name": "Monid, people search",
+ "version": "API of 29 Dec 2026",
+ "kind": "service",
+ "licence": "service",
+ "url": "https://monid.ai",
+ "questions": [
+  "people"
+ ],
+ "install": "nothing",
+ "needs": [
+  "MONID_KEY",
+  "MONID_STOP_AT (dollars of credit you want to keep)"
+ ],
+ "setup": "fuseai people search, then anyapi quickenrich, then fuseai with a second list of titles."
+}

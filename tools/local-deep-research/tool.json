@@ -1,0 +1,19 @@
+{
+ "name": "Local Deep Research",
+ "version": "2.1.1",
+ "kind": "open source",
+ "licence": "MIT",
+ "url": "https://github.com/LearningCircuit/local-deep-research",
+ "questions": [
+  "people"
+ ],
+ "install": "docker pull localdeepresearch/local-deep-research:2.1.1  (or pip install local-deep-research==2.1.1)",
+ "needs": [
+  "SEARXNG_URL",
+  "LDR_SEARCH_ENGINE_WEB_SEARXNG_DEFAULT_PARAMS_INSTANCE_URL (the same address, if it is a private one)",
+  "OPENAI_API_KEY",
+  "OPENAI_BASE_URL",
+  "BENCH_MODEL"
+ ],
+ "setup": "quick_summary(), default settings and strategy (langgraph-agent), SearXNG door as the search."
+}

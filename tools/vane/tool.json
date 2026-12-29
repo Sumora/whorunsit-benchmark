@@ -1,0 +1,19 @@
+{
+ "name": "Vane (once Perplexica)",
+ "version": "1.12.2",
+ "kind": "open source",
+ "licence": "MIT",
+ "url": "https://github.com/ItzCrazyKns/Vane",
+ "questions": [
+  "people"
+ ],
+ "install": "docker run -d -p 3000:3000 -e SEARXNG_API_URL=... itzcrazykns1337/vane:slim-v1.12.2, then add your model in its settings",
+ "needs": [
+  "VANE_URL",
+  "OPENAI_API_KEY",
+  "OPENAI_BASE_URL",
+  "BENCH_MODEL (the model's name in Vane)",
+  "VANE_EMBEDDING"
+ ],
+ "setup": "Its search API, source web, mode speed (its default)."
+}
